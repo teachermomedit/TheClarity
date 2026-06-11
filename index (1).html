@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-title" content="The Clarity Edit"/>
+<meta name="theme-color" content="#FAF7F2"/>
+<title>The Clarity Edit</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{background:#FAF7F2;font-family:'Jost',sans-serif;color:#3A3530;min-height:100vh;}
+button,textarea,input{font-family:'Jost',sans-serif;}
+.screen{display:none;padding:24px 20px 60px;max-width:480px;margin:0 auto;}
+.screen.active{display:block;}
+.serif{font-family:'Cormorant Garamond',serif;}
+.brand-label{font-family:'Cormorant Garamond',serif;font-size:11px;font-weight:600;color:#C4775A;text-transform:uppercase;letter-spacing:3px;text-align:center;margin-bottom:6px;}
+.app-title{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:700;color:#3A3530;text-align:center;line-height:1.1;margin-bottom:6px;}
+.app-sub{color:#7A6E65;font-size:14px;text-align:center;margin-bottom:20px;line-height:1.5;}
+.week-banner{background:#C4775A;border-radius:16px;padding:16px 18px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;}
+.week-label{color:#F5E6DC;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:3px;}
+.week-theme{color:white;font-size:14px;font-weight:600;margin-bottom:2px;}
+.week-focus{color:#E8C4B0;font-size:11px;}
+.week-day{color:white;font-size:26px;font-weight:800;text-align:right;}
+.week-daysub{color:#E8C4B0;font-size:10px;text-align:right;}
+.remind-box{background:#F2EDE4;border:1px solid #E8C4B0;border-radius:16px;padding:16px 18px;margin-bottom:12px;}
+.remind-label{color:#C4775A;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.remind-text{font-family:'Cormorant Garamond',serif;font-size:16px;color:#3A3530;font-style:italic;line-height:1.6;}
+.stats-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;}
+.stat-card{background:#F2EDE4;border:1px solid #E8C4B0;border-radius:12px;padding:12px;text-align:center;}
+.stat-num{color:#C4775A;font-size:20px;font-weight:800;}
+.stat-label{color:#7A6E65;font-size:9px;text-transform:uppercase;letter-spacing:0.5px;margin-top:2px;}
+.phase-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;margin-bottom:6px;}
+.phase-chip{background:#F2EDE4;border-radius:10px;padding:8px 4px;text-align:center;}
+.phase-icon{font-size:18px;}
+.phase-name{font-size:9px;font-weight:700;margin-top:3px;line-height:1.2;}
+.btn-primary{background:#C4775A;color:white;border:none;border-radius:14px;padding:16px;font-size:15px;font-weight:700;cursor:pointer;width:100%;margin-bottom:8px;display:block;}
+.btn-secondary{background:transparent;color:#7A6E65;border:1px solid #E8C4B0;border-radius:14px;padding:14px;font-size:14px;font-weight:600;cursor:pointer;width:100%;margin-bottom:8px;display:block;}
+.btn-sage{background:#8FA68A;color:white;border:none;border-radius:14px;padding:16px;font-size:15px;font-weight:700;cursor:pointer;width:100%;margin-bottom:8px;display:block;}
+.progress-bar{display:flex;gap:4px;margin-bottom:20px;}
+.prog-seg{height:4px;border-radius:2px;transition:all 0.3s;}
+.session-card{background:white;border-radius:22px;padding:22px 20px;border:1px solid #F2EDE4;box-shadow:0 2px 16px rgba(58,53,48,0.06);}
+.phase-header{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.phase-num{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;}
+.phase-title{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:#3A3530;}
+.week-badge{margin-left:auto;background:#F2EDE4;border-radius:6px;padding:3px 8px;font-size:9px;font-weight:700;color:#C4775A;}
+.instruction{color:#7A6E65;font-size:12px;font-style:italic;margin-bottom:14px;line-height:1.6;border-left:3px solid #C4775A;padding-left:10px;}
+.prompt-card{background:#F2EDE4;border-radius:14px;padding:16px;margin-bottom:14px;}
+.vocab-word{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;color:#C4775A;margin-bottom:4px;}
+.vocab-def{color:#7A6E65;font-size:13px;margin-bottom:8px;line-height:1.5;}
+.vocab-example{color:#3A3530;font-size:12px;font-style:italic;border-top:1px solid #E8C4B0;padding-top:8px;}
+.teach-btn{background:transparent;color:#C4775A;border:1px solid #C4775A;border-radius:10px;padding:10px;font-size:13px;font-weight:600;cursor:pointer;width:100%;margin-bottom:10px;}
+.teach-box{background:#F5E6DC;border:1px solid #E8C4B0;border-radius:12px;padding:14px;margin-bottom:10px;}
+.teach-label{color:#C4775A;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.teach-text{color:#3A3530;font-size:13px;line-height:1.7;}
+.timer-wrap{display:flex;justify-content:center;margin-bottom:14px;}
+.my-textarea{width:100%;min-height:90px;background:#F2EDE4;border:1px solid #E8C4B0;border-radius:12px;color:#3A3530;font-size:14px;padding:14px;resize:vertical;outline:none;line-height:1.6;}
+.check-btn{border-radius:10px;padding:11px;font-size:13px;font-weight:600;cursor:pointer;width:100%;margin-top:8px;border:1px solid #C4775A66;background:#C4775A22;color:#C4775A;}
+.inline-fb{background:#F2EDE4;border:1px solid #C4775A;border-radius:12px;padding:14px;margin-top:10px;display:none;}
+.inline-fb-label{color:#C4775A;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.inline-fb-text{color:#3A3530;font-size:13px;line-height:1.7;}
+.nav-row{display:flex;gap:8px;margin-top:12px;}
+.btn-redo{background:#F2EDE4;color:#7A6E65;border:1px solid #E8C4B0;border-radius:10px;padding:13px;font-size:13px;font-weight:600;cursor:pointer;flex-shrink:0;}
+.btn-next{border:none;border-radius:10px;padding:13px;font-size:14px;font-weight:700;cursor:pointer;flex:1;color:white;}
+.lesson-body{background:#F2EDE4;border-radius:14px;padding:18px;margin-bottom:12px;border:1px solid #C8D8C5;}
+.lesson-title{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:700;color:#3A3530;margin-bottom:8px;}
+.lesson-text{color:#3A3530;font-size:13px;line-height:1.8;}
+.tip-box{background:#C4775A;border-radius:12px;padding:14px 16px;margin-bottom:14px;}
+.tip-label{color:#F5E6DC;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;}
+.tip-text{color:white;font-size:13px;line-height:1.6;}
+.score-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:12px;}
+.score-card{text-align:center;}
+.score-label{color:#7A6E65;font-size:8px;font-weight:600;text-transform:uppercase;letter-spacing:0.3px;margin-top:4px;}
+.coach-box{background:white;border-radius:18px;padding:20px;border:1px solid #F2EDE4;margin-bottom:14px;}
+.coach-label{color:#C4775A;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;}
+.coach-text{color:#3A3530;font-size:13px;line-height:1.8;white-space:pre-wrap;}
+.phrase-box{background:white;border:1px solid #E8C4B0;border-radius:14px;padding:16px;margin-bottom:14px;}
+.phrase-label{color:#C4775A;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.phrase-text{font-family:'Cormorant Garamond',serif;font-size:17px;color:#3A3530;font-style:italic;line-height:1.6;}
+.dash-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;}
+.dash-gain{color:#8FA68A;font-size:26px;font-weight:900;}
+.dim-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
+.dim-card{background:white;border-radius:14px;padding:14px;border:1px solid #F2EDE4;}
+.dim-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;}
+.dim-num{font-size:26px;font-weight:900;color:#3A3530;margin-bottom:2px;}
+.dim-sub{color:#B8AEA5;font-size:10px;}
+.milestone-row{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid #F2EDE4;}
+.loading-text{color:#7A6E65;font-size:13px;text-align:center;padding:20px 0;}
+.error-text{color:#C4775A;font-size:12px;text-align:center;padding:10px 0;}
+.feedback-recap{background:white;border-radius:12px;padding:13px 14px;margin-bottom:8px;border:1px solid #F2EDE4;}
+.recap-phase{font-size:10px;font-weight:700;text-transform:uppercase;margin-bottom:3px;}
+.recap-text{color:#7A6E65;font-size:12px;line-height:1.5;}
+</style>
+</head>
+<body>
+
+<!-- HOME -->
+<div id="screen-home" class="screen active">
+  <div style="padding-top:12px">
+    <div class="brand-label">Teacher Mom Edit</div>
+    <div class="app-title">The Clarity Edit</div>
+    <div class="app-sub">15 minutes every morning. Your clarity back.</div>
+    <div class="week-banner">
+      <div>
+        <div class="week-label" id="home-week-label">Week 1 — Foundation</div>
+        <div class="week-theme" id="home-week-theme">Building your baseline</div>
+        <div class="week-focus" id="home-week-focus">Identify patterns — hedging, trailing off, fillers</div>
+      </div>
+      <div>
+        <div class="week-day" id="home-day">Day 1</div>
+        <div class="week-daysub">of 5</div>
+      </div>
+    </div>
+    <div class="remind-box">
+      <div class="remind-label">Remember who you are</div>
+      <div class="remind-text">You were confident, clear, and sharp before kids. Motherhood didn't take that. It's still in there. 15 minutes a day is how you find her again.</div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-card"><div style="font-size:20px">🔥</div><div class="stat-num" id="home-streak">0</div><div class="stat-label">Day streak</div></div>
+      <div class="stat-card"><div style="font-size:20px">📅</div><div class="stat-num" id="home-sessions">0</div><div class="stat-label">Sessions</div></div>
+    </div>
+    <div class="phase-grid">
+      <div class="phase-chip"><div class="phase-icon">📖</div><div class="phase-name" style="color:#8FA68A">Lesson</div></div>
+      <div class="phase-chip"><div class="phase-icon">🔥</div><div class="phase-name" style="color:#C4775A">Vocab</div></div>
+      <div class="phase-chip"><div class="phase-icon">💬</div><div class="phase-name" style="color:#8B7355">Casual</div></div>
+      <div class="phase-chip"><div class="phase-icon">📚</div><div class="phase-name" style="color:#C4775A">Check</div></div>
+    </div>
+    <div class="phase-grid" style="margin-bottom:20px">
+      <div class="phase-chip"><div class="phase-icon">⚖️</div><div class="phase-name" style="color:#8FA68A">Decision</div></div>
+      <div class="phase-chip"><div class="phase-icon">🧘</div><div class="phase-name" style="color:#C9A84C">Parent</div></div>
+      <div class="phase-chip"><div class="phase-icon">💼</div><div class="phase-name" style="color:#5A7A8F">Pro</div></div>
+      <div class="phase-chip"><div class="phase-icon">✨</div><div class="phase-name" style="color:#8F5A7A">Story</div></div>
+    </div>
+    <button class="btn-primary" onclick="startSession()">Start Today's Session</button>
+    <button class="btn-secondary" onclick="showScreen('dashboard')">View My Progress →</button>
+  </div>
+</div>
+
+<!-- SESSION -->
+<div id="screen-session" class="screen">
+  <div class="progress-bar" id="progress-bar"></div>
+  <div class="session-card">
+    <div class="phase-header">
+      <span id="phase-icon" style="font-size:22px">📖</span>
+      <div>
+        <div class="phase-num" id="phase-num" style="color:#8FA68A">Phase 1 of 8</div>
+        <div class="phase-title" id="phase-title">Today's Lesson</div>
+      </div>
+      <div class="week-badge" id="session-week-badge">WK 1</div>
+    </div>
+    <div class="instruction" id="phase-instruction">Read and absorb.</div>
+    <div id="phase-content"></div>
+  </div>
+</div>
+
+<!-- FEEDBACK -->
+<div id="screen-feedback" class="screen">
+  <div style="text-align:center;margin-bottom:20px">
+    <div style="font-size:36px;margin-bottom:8px">✅</div>
+    <div class="serif" style="font-size:22px;font-weight:700;color:#3A3530">Session Complete</div>
+    <div style="color:#C4775A;font-size:13px;font-weight:600;margin-top:4px" id="fb-streak">🔥 1-day streak</div>
+  </div>
+  <div style="background:white;border-radius:18px;padding:20px;margin-bottom:14px;border:1px solid #F2EDE4">
+    <div style="color:#C4775A;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:14px">Today's Scores</div>
+    <div class="score-grid" id="score-rings"></div>
+    <div style="text-align:center;margin-top:10px;color:#C4775A;font-size:18px;font-weight:800" id="total-score">—</div>
+  </div>
+  <div id="session-recap" style="margin-bottom:14px"></div>
+  <div class="coach-box">
+    <div class="coach-label">Your Coach</div>
+    <div id="coach-feedback" class="loading-text">Analyzing your session...</div>
+  </div>
+  <div class="phrase-box" id="phrase-box" style="display:none">
+    <div class="phrase-label">💡 This Week's Phrase to Own</div>
+    <div class="phrase-text" id="phrase-text"></div>
+    <div style="color:#B8AEA5;font-size:11px;margin-top:8px">Say this out loud before your next conversation</div>
+  </div>
+  <div style="display:flex;gap:8px">
+    <button class="btn-secondary" style="flex:1;margin-bottom:0;padding:13px;font-size:13px" onclick="showScreen('dashboard')">📊 Progress</button>
+    <button class="btn-primary" style="flex:2;margin-bottom:0;padding:13px" onclick="showScreen('home')">Done</button>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="screen-dashboard" class="screen">
+  <div class="dash-header">
+    <div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:10px;font-weight:600;color:#C4775A;text-transform:uppercase;letter-spacing:2px">Teacher Mom Edit</div>
+      <div class="serif" style="font-size:22px;font-weight:700;color:#3A3530;margin-top:2px">The Clarity Edit</div>
+      <div style="color:#7A6E65;font-size:12px;margin-top:2px" id="dash-sub">0 sessions</div>
+    </div>
+    <div style="text-align:right">
+      <div class="dash-gain" id="dash-gain">+0</div>
+      <div style="color:#B8AEA5;font-size:9px;text-transform:uppercase">Overall gain</div>
+    </div>
+  </div>
+  <div class="dim-grid" id="dim-cards"></div>
+  <div id="phrase-dash" class="phrase-box" style="display:none;margin-bottom:14px">
+    <div class="phrase-label">💡 Latest Phrase to Own</div>
+    <div class="phrase-text" id="phrase-dash-text"></div>
+  </div>
+  <div style="background:white;border-radius:14px;padding:16px;border:1px solid #F2EDE4;margin-bottom:14px">
+    <div style="color:#7A6E65;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px">Milestones</div>
+    <div id="milestones"></div>
+  </div>
+  <div style="background:white;border-radius:14px;padding:16px;border:1px solid #F2EDE4;margin-bottom:14px" id="history-section">
+    <div style="color:#7A6E65;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px">Recent Sessions</div>
+    <div id="history-list"></div>
+  </div>
+  <button class="btn-primary" onclick="showScreen('home')">← Back to Home</button>
+</div>
+
+<script>
+// ── API KEY ──────────────────────────────────────────────────────
+const API_KEY = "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";
+
+// ── DATA ─────────────────────────────────────────────────────────
+const CURRICULUM = {
+  1:{label:"Foundation",theme:"Building your baseline",focus:"Identify patterns — hedging, trailing off, fillers"},
+  2:{label:"Awareness",theme:"Hearing yourself clearly",focus:"Recognise your strongest moments"},
+  3:{label:"Structure",theme:"Organising your thoughts",focus:"STAR framework — Situation, Task, Action, Result"},
+  4:{label:"Commitment",theme:"Taking a stand",focus:"Decision language — commit without over-qualifying"},
+  5:{label:"Vocabulary",theme:"Expanding your range",focus:"Precise words used naturally, not forced"},
+  6:{label:"Confidence",theme:"Owning your expertise",focus:"Opening strong — first sentence sets the tone"},
+  7:{label:"Fluency",theme:"Connecting it all",focus:"Full sentences, full thoughts, no trailing off"},
+  8:{label:"Mastery",theme:"Performing under pressure",focus:"Timed responses, harder prompts, professional scenarios"},
+};
+
+const PHASES = [
+  {id:"lesson",  label:"Today's Lesson",  icon:"📖", color:"#8FA68A", instruction:"Read and absorb. This is your 2-minute teaching moment before you practice.", type:"lesson"},
+  {id:"warmup",  label:"Vocab Warm-Up",   icon:"🔥", color:"#C4775A", instruction:"Study the word. Use Teach Me if you want a deeper breakdown before you try.", type:"vocab"},
+  {id:"casual",  label:"Casual Flow",     icon:"💬", color:"#8B7355", instruction:"Speak freely. Don't self-edit. Just talk like you're telling a friend.", type:"prompt"},
+  {id:"vocab",   label:"Vocab Check",     icon:"📚", color:"#C4775A", instruction:"Use this word naturally in 2-3 sentences. Then tap Check.", type:"vocab"},
+  {id:"decision",label:"Decision Drill",  icon:"⚖️", color:"#8FA68A", instruction:"Think out loud. Consider both sides. Commit clearly — no 'maybe' or 'I guess'.", type:"decision"},
+  {id:"emotion", label:"Parent Moment",   icon:"🧘", color:"#C9A84C", instruction:"Say your response out loud as if your child is right there.", type:"emotion"},
+  {id:"pro",     label:"Pro Speak",       icon:"💼", color:"#5A7A8F", instruction:"Answer clearly and confidently — like speaking to a principal or client.", type:"prompt"},
+  {id:"story",   label:"Story Mode",      icon:"✨", color:"#8F5A7A", instruction:"Beginning. Middle. End. Don't trail off. Land it.", type:"prompt"},
+];
+
+const VOCAB = [
+  {word:"Deliberate",def:"done intentionally and carefully, not by accident",example:"She was deliberate about every word she chose in the meeting.",teach:"Think of a surgeon — every cut is deliberate. In speech, it means slowing down and choosing your words on purpose rather than filling silence with whatever comes out first."},
+  {word:"Assertive",def:"stating your needs or opinions confidently without apology",example:"She assertively declined the extra project — no hedging, no over-explaining.",teach:"Assertive sits between passive (saying nothing) and aggressive (forcing your view). It means you speak up AND respect others. A classic assertive opener: 'I'd like to share something I've noticed...'"},
+  {word:"Concise",def:"giving a lot of information clearly in very few words",example:"Her concise answer impressed everyone — two sentences, no filler.",teach:"The opposite of rambling. Concise speakers trust their point to land without repeating it three times. Think 'sharp and done' rather than 'long and thorough'."},
+  {word:"Credibility",def:"the quality of being genuinely trusted and believed",example:"Your credibility comes from lived experience, not just a title.",teach:"Credibility is signalled through specific details. 'In my eight years of classroom observation...' signals credibility instantly. Vague claims weaken it; specific examples build it."},
+  {word:"Resilient",def:"able to recover quickly and keep going after difficulty",example:"Raising two kids under three while building a business is the definition of resilient.",teach:"Resilient isn't about being unaffected — it's about the bounce-back. You can feel the hit AND recover. This word validates the hardship AND the strength simultaneously."},
+  {word:"Nuanced",def:"showing awareness of subtle differences — not black and white",example:"Her nuanced understanding of language development shaped everything she taught.",teach:"When something is nuanced, it can't be summed up simply. Use it when you want to signal you understand complexity. 'That's a nuanced issue' is stronger than 'it's complicated'."},
+  {word:"Conviction",def:"speaking from a deeply held belief with full confidence",example:"When you speak with conviction, people don't just hear your words — they feel them.",teach:"Conviction changes your vocal tone physically. You don't need to be certain to have conviction. You just need to commit to your position while you hold it."},
+  {word:"Articulate",def:"able to express thoughts clearly and effectively",example:"She articulated her coaching philosophy so clearly that every teacher nodded.",teach:"Articulate is both adjective and verb. As a verb it's powerful: 'I want to articulate something important' before a key point signals you're about to say something worth hearing."},
+];
+
+const CASUAL_PROMPTS = [
+  "What's something one of your kids did this week that genuinely surprised you?",
+  "Describe your real morning routine — not the ideal one, the actual one.",
+  "What does a truly good day as a mom look and feel like for you?",
+  "What's something you've let go of since becoming a mom that you honestly don't miss?",
+  "What's something you wish other moms knew about your life right now?",
+  "What's a habit you've built lately that you're genuinely proud of?",
+];
+
+const PRO_PROMPTS = [
+  "Describe what makes you different as an instructional coach — speak as if telling a new principal.",
+  "How would you explain your approach to ESL learners to a parent who is nervous about their child?",
+  "Tell me about a time your coaching genuinely changed how a teacher taught. What exactly did you do?",
+  "How would you explain The Clarity Edit to someone hearing about it for the first time?",
+  "How do you balance being a mom, a business owner, and someone still growing? Be honest.",
+];
+
+const STORY_PROMPTS = [
+  "Tell the story of what your parents taught you about work and money — and how it shaped you.",
+  "Describe the moment you knew teaching was the right path for you.",
+  "Tell the story of why you started building a business during mat leave.",
+  "Describe a moment of pure joy with your kids that you never want to forget.",
+  "Tell a story about a time you doubted yourself and pushed through anyway.",
+];
+
+const DECISION_PROMPTS = [
+  "You have $500 to invest in your business. Ads, content creation, or professional photos? Commit to one and defend it.",
+  "You can launch one digital product this month. Which one and why? Name it and commit.",
+  "You have 3 focused hours today. Content, website, or product development? Pick one. No hedging.",
+  "You finished a week where you hit none of your goals. Rest, reset, or push harder? Walk through your reasoning.",
+  "You feel like you're spreading too thin. What's the first thing you cut and why?",
+];
+
+const EMOTION_SCENARIOS = [
+  {s:"Your 3-year-old throws a full tantrum in a grocery store because you said no to a snack.",g:"Stay calm, validate the feeling, hold the boundary."},
+  {s:"Your toddler hits their little sibling. You're exhausted and it's only 9 AM.",g:"Address the behaviour without shaming. Give them language for next time."},
+  {s:"Your child keeps asking 'why can't I have that toy?' over and over in the store.",g:"Give a real answer a 3-year-old can actually understand — not just 'because I said so'."},
+  {s:"Your child refuses to get dressed. You're running late. The power struggle is starting.",g:"Offer controlled choices so they feel autonomous. Redirect without a fight."},
+  {s:"Your child says 'I hate you' for the first time. You weren't ready for it.",g:"Stay grounded. Respond to what's underneath the words, not the words themselves."},
+];
+
+const LESSONS = {
+  1:{title:"Finding your baseline",body:"Before you can improve, you need to hear yourself. This week's focus is awareness — not perfection. You're going to notice your patterns: when you hedge ('I think maybe...'), when you trail off, when you fill silence with 'um' or 'like'. The goal isn't to fix them yet. It's to catch them. Every session this week, your only job is to notice one moment where you could have been sharper.",tip:"Before each response today, take one breath and say your first word confidently. Just the first word. Everything after will follow."},
+  2:{title:"Hearing yourself clearly",body:"This week you start identifying your strongest moments — not just your weakest ones. When did you sound most like yourself? When did your voice carry weight? Confidence in speech is built by replicating your best moments, not just eliminating your worst. You already have the capability. The app is helping you find it consistently.",tip:"After each phase today, ask yourself: was there one sentence that felt right? Hold onto that feeling. That's the version of you we're training toward."},
+  3:{title:"The STAR structure",body:"Today you're learning the single most powerful speaking structure for adults: STAR. Situation (set the scene briefly), Task (what was your role or challenge), Action (what YOU specifically did), Result (what happened). Every professional answer, every time you need to explain something complex — STAR organises it. You don't say the letters out loud. You just build your answer in that shape.",tip:"For your Pro Speak and Story phases today, try building your answer in STAR order before you speak. Even 5 seconds of mental organising changes everything."},
+  4:{title:"Taking a stand",body:"This week is about commitment. The biggest gap in most people's speaking isn't vocabulary or structure — it's the unwillingness to commit. 'I think maybe we could perhaps consider...' is seven words that say nothing. 'Here's what I recommend' is four words that say everything. You can be wrong. You can change your mind later. But right now, in this moment, commit.",tip:"For your Decision Drill today, say your answer in the first sentence. Not at the end after you've thought out loud for 90 seconds — at the start. Lead with your call. Then explain it."},
+  5:{title:"Using words with precision",body:"Vocabulary isn't about using big words — it's about using the right word. This week, don't force the vocabulary words. Experiment with them. If a word feels wrong in your mouth, it'll sound wrong to your listener. The goal is naturalness, not impressiveness.",tip:"Before your vocab phases today, say the word out loud three times on its own. Hear how it sounds. Then use it once in a sentence about your own life before you use it in the prompt."},
+  6:{title:"Opening strong",body:"Research on first impressions in speech shows your first sentence sets the tone for everything that follows. A weak opener — 'Um, so I guess what I'm trying to say is...' — makes your listener lean back. A strong opener — 'Here's what I know about this' — makes them lean forward. This week every phase starts with a confident first sentence.",tip:"Your strong opener formula: state your position or key point first, then explain. Not the other way around. Lead with the point, follow with the reasoning."},
+  7:{title:"Completing your thoughts",body:"Fluency isn't speed — it's smoothness. The biggest fluency killer isn't filler words, it's unfinished thoughts. When you start a sentence and drift, your listener does mental work trying to complete it for you. That mental work is uncomfortable. It signals uncertainty. This week: finish every sentence. Land every thought.",tip:"Today, if you feel yourself trailing off, stop. Take a breath. Say 'Let me say that more clearly.' Then finish the thought. Starting over is not a failure — it's a skill."},
+  8:{title:"Performing under pressure",body:"This is mastery week. Everything you've been building — structure, vocabulary, commitment, confidence, fluency — now gets tested under slightly harder conditions. Prompts are more complex. Topics are more professional. This is intentional. You perform in your real life under pressure. Your practice should match that.",tip:"Today, before each phase, remind yourself of one thing you've genuinely improved since week one. Confidence in your growth is itself a skill. You've earned this week."},
+};
+
+// ── STATE ─────────────────────────────────────────────────────────
+let sessions = [];
+let streak = 0;
+let lastDate = "";
+let currentPhaseIndex = 0;
+let currentResponses = [];
+let sessionPhases = [];
+let timerInterval = null;
+let timeLeft = 0;
+let teachVisible = false;
+let inlineDone = false;
+
+function loadState() {
+  try { sessions = JSON.parse(localStorage.getItem("ce_sessions") || "[]"); } catch(e) { sessions = []; }
+  streak = parseInt(localStorage.getItem("ce_streak") || "0");
+  lastDate = localStorage.getItem("ce_lastDate") || "";
+}
+
+function saveState() {
+  localStorage.setItem("ce_sessions", JSON.stringify(sessions));
+  localStorage.setItem("ce_streak", streak);
+  localStorage.setItem("ce_lastDate", lastDate);
+}
+
+function getWeek() { return Math.min(8, Math.floor(sessions.length / 5) + 1); }
+function getDay()  { return (sessions.length % 5) + 1; }
+function getRandom(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+// ── SCREEN NAV ────────────────────────────────────────────────────
+function showScreen(name) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById("screen-" + name).classList.add("active");
+  window.scrollTo(0, 0);
+  if (name === "home") updateHome();
+  if (name === "dashboard") updateDashboard();
+}
+
+// ── HOME ──────────────────────────────────────────────────────────
+function updateHome() {
+  const w = getWeek(), d = getDay(), c = CURRICULUM[w];
+  document.getElementById("home-week-label").textContent = "Week " + w + " — " + c.label;
+  document.getElementById("home-week-theme").textContent = c.theme;
+  document.getElementById("home-week-focus").textContent = c.focus;
+  document.getElementById("home-day").textContent = "Day " + d;
+  document.getElementById("home-streak").textContent = streak;
+  document.getElementById("home-sessions").textContent = sessions.length;
+}
+
+// ── SESSION ───────────────────────────────────────────────────────
+function buildPrompts() {
+  const w = getWeek();
+  const vocabPool = VOCAB;
+  const v1 = getRandom(vocabPool);
+  let v2 = getRandom(vocabPool);
+  while (v2.word === v1.word) v2 = getRandom(vocabPool);
+  return [
+    { phase: PHASES[0], content: LESSONS[w] || LESSONS[1] },
+    { phase: PHASES[1], content: v1 },
+    { phase: PHASES[2], content: getRandom(CASUAL_PROMPTS) },
+    { phase: PHASES[3], content: v2 },
+    { phase: PHASES[4], content: getRandom(DECISION_PROMPTS) },
+    { phase: PHASES[5], content: getRandom(EMOTION_SCENARIOS) },
+    { phase: PHASES[6], content: getRandom(PRO_PROMPTS) },
+    { phase: PHASES[7], content: getRandom(STORY_PROMPTS) },
+  ];
+}
+
+function startSession() {
+  loadState();
+  currentPhaseIndex = 0;
+  currentResponses = [];
+  teachVisible = false;
+  inlineDone = false;
+  sessionPhases = buildPrompts();
+  showScreen("session");
+  renderPhase();
+}
+
+function renderProgressBar() {
+  const bar = document.getElementById("progress-bar");
+  bar.innerHTML = sessionPhases.map((sp, i) => {
+    const bg = i < currentPhaseIndex ? sp.phase.color : i === currentPhaseIndex ? sp.phase.color : "#F2EDE4";
+    const flex = i === currentPhaseIndex ? "2" : "1";
+    return `<div class="prog-seg" style="flex:${flex};background:${bg}"></div>`;
+  }).join("");
+}
+
+function renderPhase() {
+  clearInterval(timerInterval);
+  teachVisible = false;
+  inlineDone = false;
+  const sp = sessionPhases[currentPhaseIndex];
+  const p = sp.phase;
+  const w = getWeek();
+
+  renderProgressBar();
+  document.getElementById("phase-icon").textContent = p.icon;
+  document.getElementById("phase-num").textContent = "Phase " + (currentPhaseIndex + 1) + " of " + sessionPhases.length;
+  document.getElementById("phase-num").style.color = p.color;
+  document.getElementById("phase-title").textContent = p.label;
+  document.getElementById("phase-instruction").textContent = p.instruction;
+  document.getElementById("phase-instruction").style.borderLeftColor = p.color;
+  document.getElementById("session-week-badge").textContent = "WK " + w;
+
+  const content = document.getElementById("phase-content");
+
+  if (p.type === "lesson") {
+    const lesson = sp.content;
+    content.innerHTML = `
+      <div class="lesson-body">
+        <div class="lesson-title">${lesson.title}</div>
+        <div class="lesson-text">${lesson.body}</div>
+      </div>
+      <div class="tip-box">
+        <div class="tip-label">Today's Tip</div>
+        <div class="tip-text">${lesson.tip}</div>
+      </div>
+      <button class="btn-primary" onclick="nextPhase(null)">Got it — let's practice →</button>`;
+    return;
+  }
+
+  if (p.type === "vocab") {
+    const v = sp.content;
+    content.innerHTML = `
+      <div class="prompt-card" style="border:1px solid #E8C4B0">
+        <div class="vocab-word">${v.word}</div>
+        <div class="vocab-def">${v.def}</div>
+        <div class="vocab-example">"${v.example}"</div>
+      </div>
+      <button class="teach-btn" id="teach-btn" onclick="showTeach()">📖 Teach Me This Word</button>
+      <div class="teach-box" id="teach-box" style="display:none">
+        <div class="teach-label">Deep Dive</div>
+        <div class="teach-text">${v.teach}</div>
+      </div>
+      ${timerHTML(60, p.color)}
+      <textarea class="my-textarea" id="response-input" placeholder="Use the word in a sentence from your real life..." style="border-color:#E8C4B0"></textarea>
+      <button class="check-btn" onclick="checkVocab('${v.word}','${v.def.replace(/'/g,"&#39;")}')" style="border-color:${p.color}66;background:${p.color}22;color:${p.color}">✓ Check My Vocab</button>
+      <div class="inline-fb" id="inline-fb"><div class="inline-fb-label">Coach Feedback</div><div class="inline-fb-text" id="inline-fb-text"></div></div>
+      ${navHTML(p.color)}`;
+    startTimer(60);
+    return;
+  }
+
+  if (p.type === "emotion") {
+    const sc = sp.content;
+    content.innerHTML = `
+      <div class="prompt-card" style="border:1px solid #C9A84C55">
+        <div style="color:#C9A84C;font-size:11px;font-weight:700;margin-bottom:6px">The Situation</div>
+        <div style="color:#3A3530;font-size:14px;line-height:1.6;margin-bottom:8px">${sc.s}</div>
+        <div style="color:#7A6E65;font-size:12px;border-top:1px solid #E8C4B0;padding-top:8px">Goal: ${sc.g}</div>
+      </div>
+      ${timerHTML(90, p.color)}
+      <textarea class="my-textarea" id="response-input" placeholder="Say your response out loud, then type it here..." style="border-color:#C9A84C55"></textarea>
+      <button class="check-btn" onclick="checkEmotion()" style="border-color:#C9A84C66;background:#C9A84C22;color:#C9A84C">✓ Check My Response</button>
+      <div class="inline-fb" id="inline-fb" style="border-color:#C9A84C"><div class="inline-fb-label" style="color:#C9A84C">Coach Feedback</div><div class="inline-fb-text" id="inline-fb-text"></div></div>
+      ${navHTML(p.color)}`;
+    startTimer(90);
+    return;
+  }
+
+  if (p.type === "decision") {
+    content.innerHTML = `
+      <div class="prompt-card" style="border:1px solid #8FA68A44">
+        <div style="color:#3A3530;font-size:14px;line-height:1.6">${sp.content}</div>
+      </div>
+      ${timerHTML(120, p.color)}
+      <textarea class="my-textarea" id="response-input" placeholder="Think out loud then commit to one clear answer..." style="border-color:#8FA68A44"></textarea>
+      ${navHTML(p.color)}`;
+    startTimer(120);
+    return;
+  }
+
+  // standard prompt
+  content.innerHTML = `
+    <div class="prompt-card" style="border:1px solid ${p.color}44">
+      <div style="color:#3A3530;font-size:14px;line-height:1.6;font-style:italic">"${sp.content}"</div>
+    </div>
+    ${timerHTML(90, p.color)}
+    <textarea class="my-textarea" id="response-input" placeholder="Speak out loud then capture what you said..." style="border-color:${p.color}44"></textarea>
+    ${navHTML(p.color)}`;
+  startTimer(90);
+}
+
+function timerHTML(secs, color) {
+  return `<div class="timer-wrap">
+    <svg id="timer-svg" width="120" height="120" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="48" fill="none" stroke="#F2EDE4" stroke-width="8"/>
+      <circle id="timer-arc" cx="60" cy="60" r="48" fill="none" stroke="${color}" stroke-width="8" stroke-dasharray="301" stroke-dashoffset="0" stroke-linecap="round" transform="rotate(-90 60 60)"/>
+      <text id="timer-text" x="60" y="56" text-anchor="middle" fill="#3A3530" font-size="19" font-weight="700" font-family="monospace">${Math.floor(secs/60).toString().padStart(2,"0")}:${(secs%60).toString().padStart(2,"0")}</text>
+      <text x="60" y="72" text-anchor="middle" fill="#B8AEA5" font-size="9" font-family="Jost,sans-serif">left</text>
+    </svg>
+  </div>`;
+}
+
+function navHTML(color) {
+  const isLast = currentPhaseIndex === sessionPhases.length - 1;
+  return `<div class="nav-row">
+    <button class="btn-redo" onclick="redoPhase()">↺ Redo</button>
+    <button class="btn-next" onclick="nextPhase(null)" style="background:${isLast ? '#8FA68A' : color}">${isLast ? "✓ Finish Session" : "Next →"}</button>
+  </div>`;
+}
+
+function startTimer(secs) {
+  clearInterval(timerInterval);
+  timeLeft = secs;
+  const total = secs;
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    const arc = document.getElementById("timer-arc");
+    const txt = document.getElementById("timer-text");
+    if (!arc || !txt) { clearInterval(timerInterval); return; }
+    const pct = timeLeft / total;
+    arc.setAttribute("stroke-dashoffset", 301 * (1 - pct));
+    const m = Math.floor(timeLeft / 60).toString().padStart(2, "0");
+    const s = (timeLeft % 60).toString().padStart(2, "0");
+    txt.textContent = m + ":" + s;
+    if (timeLeft <= 0) clearInterval(timerInterval);
+  }, 1000);
+}
+
+function showTeach() {
+  document.getElementById("teach-btn").style.display = "none";
+  document.getElementById("teach-box").style.display = "block";
+}
+
+function redoPhase() {
+  clearInterval(timerInterval);
+  renderPhase();
+}
+
+function getResponse() {
+  const el = document.getElementById("response-input");
+  return el ? el.value.trim() : "";
+}
+
+async function callClaude(system, user) {
+  const res = await fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "x-api-key": API_KEY,
+      "anthropic-version": "2023-06-01",
+      "anthropic-dangerous-direct-browser-access": "true"
+    },
+    body: JSON.stringify({ model: "claude-sonnet-4-5", max_tokens: 800, system, messages: [{ role: "user", content: user }] })
+  });
+  if (!res.ok) throw new Error("API " + res.status);
+  const data = await res.json();
+  return data.content?.find(b => b.type === "text")?.text || "";
+}
+
+async function checkVocab(word, def) {
+  if (inlineDone) return;
+  const resp = getResponse();
+  if (!resp) return;
+  const fb = document.getElementById("inline-fb");
+  const fbt = document.getElementById("inline-fb-text");
+  fb.style.display = "block";
+  fbt.textContent = "Checking...";
+  try {
+    const text = await callClaude(
+      `Vocabulary coach. Warm and direct. Under 100 words. Three lines:
+LINE 1: Did they use "${word}" correctly? Yes/partially/no and one sentence why.
+LINE 2: Did it sound natural or forced? One honest sentence.
+LINE 3: Start with "Try: " — show a stronger version of their sentence.`,
+      `Word: "${word}" — ${def}\nResponse: "${resp}"`
+    );
+    fbt.textContent = text;
+    inlineDone = true;
+  } catch(e) {
+    fbt.textContent = "Couldn't check right now — keep going.";
+  }
+}
+
+async function checkEmotion() {
+  if (inlineDone) return;
+  const resp = getResponse();
+  if (!resp) return;
+  const sc = sessionPhases[currentPhaseIndex].content;
+  const fb = document.getElementById("inline-fb");
+  const fbt = document.getElementById("inline-fb-text");
+  fb.style.display = "block";
+  fbt.textContent = "Checking...";
+  try {
+    const text = await callClaude(
+      `Child development and emotional regulation coach for Stephanie — K-8 ESL instructional coach and mom of two (ages 1 and 3). Three short paragraphs under 150 words:
+1. REGULATE or ESCALATE? Why specifically?
+2. What was strongest in her response?
+3. ONE alternative opening line that is firm AND emotionally attuned — real mom language.`,
+      `Situation: ${sc.s}\nGoal: ${sc.g}\nResponse: "${resp}"`
+    );
+    fbt.textContent = text;
+    inlineDone = true;
+  } catch(e) {
+    fbt.textContent = "Couldn't check right now — keep going.";
+  }
+}
+
+function nextPhase(response) {
+  clearInterval(timerInterval);
+  const resp = response !== null ? response : getResponse();
+  currentResponses.push({ phase: sessionPhases[currentPhaseIndex].phase, text: resp });
+  if (currentPhaseIndex < sessionPhases.length - 1) {
+    currentPhaseIndex++;
+    teachVisible = false;
+    inlineDone = false;
+    renderPhase();
+  } else {
+    finishSession();
+  }
+}
+
+// ── FINISH SESSION ────────────────────────────────────────────────
+async function finishSession() {
+  showScreen("feedback");
+
+  const today = new Date().toDateString();
+  if (lastDate !== today) {
+    streak++;
+    lastDate = today;
+  }
+
+  document.getElementById("fb-streak").textContent = "🔥 " + streak + "-day streak";
+
+  const summary = currentResponses.map(r =>
+    "[" + r.phase.label + "]\nResponse: " + (r.text || "(blank)")
+  ).join("\n\n");
+
+  const w = getWeek();
+  const c = CURRICULUM[w];
+
+  try {
+    const text = await callClaude(
+      `Speaking coach for Stephanie — Chinese-Vietnamese Canadian mom of two (ages 1 and 3), K-8 ESL instructional coach, entrepreneur building The Clarity Edit. She loses her train of thought, hedges under pressure, undersells her expertise. Week ${w} focus: ${c.focus}.
+
+Score her on FIVE dimensions (0-20 each):
+OPENER STRENGTH — did her first sentence land confidently?
+HEDGE COUNT — how many qualifiers ('I think/maybe/kind of/I guess')? Fewer = higher score.
+COMPLETION — did she finish thoughts or trail off?
+VOCABULARY RANGE — precise varied words or basic defaults?
+COMMITMENT — clear stands or wishy-washy?
+
+Format EXACTLY:
+SCORES: opener=[0-20] hedges=[0-20] completion=[0-20] vocabulary=[0-20] commitment=[0-20]
+
+🌟 WHAT LANDED — one specific moment she sounded expert, name it exactly
+⚠️ PUSH HERE — her #1 pattern today, show a stronger version of one sentence she wrote
+🧘 PARENT MOMENT — was her emotion response regulating or escalating?
+📈 THIS WEEK — one note tied to Week ${w}: ${c.focus}
+💡 PHRASE TO OWN — one confident natural sentence she can say in real life this week
+
+Under 300 words. Warm but direct. Zero filler.`,
+      "Week " + w + ", Session " + (sessions.length + 1) + ".\n\n" + summary
+    );
+
+    const match = text.match(/SCORES:\s*opener=(\d+)\s*hedges=(\d+)\s*completion=(\d+)\s*vocabulary=(\d+)\s*commitment=(\d+)/);
+    const scores = match
+      ? { opener: +match[1], hedges: +match[2], completion: +match[3], vocabulary: +match[4], commitment: +match[5] }
+      : { opener: 12, hedges: 12, completion: 12, vocabulary: 12, commitment: 12 };
+
+    const clean = text.replace(/SCORES:[^\n]+\n?/, "").trim();
+    const phraseMatch = clean.match(/💡[^\n]*\n([^\n]+)/);
+    const phrase = phraseMatch ? phraseMatch[1].trim() : "";
+
+    renderScores(scores);
+    document.getElementById("coach-feedback").textContent = clean;
+
+    if (phrase) {
+      document.getElementById("phrase-text").textContent = '"' + phrase + '"';
+      document.getElementById("phrase-box").style.display = "block";
+    }
+
+    const sessionData = {
+      id: Date.now().toString(),
+      date: new Date().toLocaleDateString("en-CA"),
+      week: w, streak,
+      scores, total: Object.values(scores).reduce((a, b) => a + b, 0),
+      phraseToOwn: phrase,
+    };
+    sessions.push(sessionData);
+    if (sessions.length > 90) sessions = sessions.slice(-90);
+    saveState();
+
+    renderRecap();
+  } catch(e) {
+    document.getElementById("coach-feedback").textContent = "⚠️ Feedback unavailable (" + e.message + "). Your session was saved. Keep going tomorrow.";
+    const sessionData = { id: Date.now().toString(), date: new Date().toLocaleDateString("en-CA"), week: w, streak, scores:{opener:12,hedges:12,completion:12,vocabulary:12,commitment:12}, total:60, phraseToOwn:"" };
+    sessions.push(sessionData);
+    saveState();
+    renderScores(sessionData.scores);
+    renderRecap();
+  }
+}
+
+function renderScores(scores) {
+  const DIMS = [
+    {key:"opener",    label:"Opener",   color:"#C4775A"},
+    {key:"hedges",    label:"Hedges",   color:"#8FA68A"},
+    {key:"completion",label:"Complete", color:"#8B7355"},
+    {key:"vocabulary",label:"Vocab",    color:"#5A7A8F"},
+    {key:"commitment",label:"Commit",   color:"#8F5A7A"},
+  ];
+  const total = Object.values(scores).reduce((a,b)=>a+b,0);
+  document.getElementById("total-score").innerHTML = total + '<span style="color:#B8AEA5;font-size:12px;font-weight:400">/100</span>';
+  document.getElementById("score-rings").innerHTML = DIMS.map(d => {
+    const s = scores[d.key] || 0;
+    const circ = 125;
+    const offset = circ - (s / 20) * circ;
+    return `<div class="score-card">
+      <svg width="52" height="52" viewBox="0 0 52 52">
+        <circle cx="26" cy="26" r="20" fill="none" stroke="#F2EDE4" stroke-width="5"/>
+        <circle cx="26" cy="26" r="20" fill="none" stroke="${d.color}" stroke-width="5" stroke-dasharray="${circ}" stroke-dashoffset="${offset}" stroke-linecap="round" transform="rotate(-90 26 26)"/>
+        <text x="26" y="30" text-anchor="middle" fill="#3A3530" font-size="13" font-weight="700" font-family="Jost,sans-serif">${s}</text>
+      </svg>
+      <div class="score-label" style="color:${d.color}">${d.label}</div>
+    </div>`;
+  }).join("");
+}
+
+function renderRecap() {
+  const el = document.getElementById("session-recap");
+  el.innerHTML = currentResponses.slice(1).map((r, i) => `
+    <div class="feedback-recap">
+      <div class="recap-phase" style="color:${PHASES[i+1]?.color||'#C4775A'}">${r.phase.icon} ${r.phase.label}</div>
+      <div class="recap-text">${r.text ? '"' + r.text.slice(0,100) + (r.text.length>100?"...":"") + '"' : '<em>Nothing entered</em>'}</div>
+    </div>`).join("");
+}
+
+// ── DASHBOARD ─────────────────────────────────────────────────────
+function updateDashboard() {
+  const DIMS = [
+    {key:"opener",    label:"Opener",     color:"#C4775A"},
+    {key:"hedges",    label:"Hedges",     color:"#8FA68A"},
+    {key:"completion",label:"Completion", color:"#8B7355"},
+    {key:"vocabulary",label:"Vocabulary", color:"#5A7A8F"},
+  ];
+
+  document.getElementById("dash-sub").textContent = sessions.length + " sessions" + (streak > 0 ? " · 🔥 " + streak + "-day streak" : "");
+
+  const latest = sessions.length ? sessions[sessions.length - 1] : null;
+  const first = sessions.length ? sessions[0] : null;
+  const overallNow = latest ? Math.round(Object.values(latest.scores).reduce((a,b)=>a+b,0)/5) : 0;
+  const overallStart = first ? Math.round(Object.values(first.scores).reduce((a,b)=>a+b,0)/5) : 0;
+  document.getElementById("dash-gain").textContent = "+" + (overallNow - overallStart);
+
+  document.getElementById("dim-cards").innerHTML = DIMS.map(d => {
+    const now = latest?.scores[d.key] || 0;
+    const start = first?.scores[d.key] || 0;
+    return `<div class="dim-card">
+      <div class="dim-label" style="color:${d.color}">${d.label}</div>
+      <div class="dim-num">${now}</div>
+      <div class="dim-sub">started at ${start} · <span style="color:${now>=start?'#8FA68A':'#C4775A'};font-weight:700">${now>=start?"+":""}${now-start}</span></div>
+    </div>`;
+  }).join("");
+
+  if (latest?.phraseToOwn) {
+    document.getElementById("phrase-dash-text").textContent = '"' + latest.phraseToOwn + '"';
+    document.getElementById("phrase-dash").style.display = "block";
+  }
+
+  const milestones = [
+    {label:"First session",done:sessions.length>=1,emoji:"🌱"},
+    {label:"5-day streak",done:streak>=5,emoji:"🔥"},
+    {label:"10 sessions",done:sessions.length>=10,emoji:"📅"},
+    {label:"Confidence hits 15",done:latest&&(latest.scores.opener||0)>=15,emoji:"💪"},
+    {label:"All scores above 12",done:latest&&Object.values(latest.scores).every(v=>v>=12),emoji:"⭐"},
+    {label:"30-day streak",done:streak>=30,emoji:"🚀"},
+  ];
+  document.getElementById("milestones").innerHTML = milestones.map((m,i,arr) => `
+    <div class="milestone-row" style="${i===arr.length-1?'border-bottom:none':''}opacity:${m.done?1:0.35}">
+      <div style="font-size:16px">${m.done?m.emoji:"○"}</div>
+      <div style="color:${m.done?'#3A3530':'#B8AEA5'};font-size:13px;font-weight:${m.done?600:400}">${m.label}</div>
+      ${m.done?'<div style="margin-left:auto;color:#8FA68A;font-size:11px;font-weight:700">✓</div>':""}
+    </div>`).join("");
+
+  const hist = [...sessions].reverse().slice(0, 8);
+  document.getElementById("history-list").innerHTML = hist.length ? hist.map(s => `
+    <div style="background:#F2EDE4;border-radius:10px;padding:11px 13px;margin-bottom:7px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+        <div style="color:#3A3530;font-size:11px;font-weight:700">Wk ${s.week} · ${s.date}</div>
+        <div style="color:#C4775A;font-size:12px;font-weight:800">${s.total}/100</div>
+      </div>
+      ${s.phraseToOwn?`<div style="color:#7A6E65;font-size:10px;font-style:italic">💡 "${s.phraseToOwn}"</div>`:""}
+    </div>`).join("") : '<div style="color:#B8AEA5;font-size:13px;text-align:center;padding:20px 0">No sessions yet</div>';
+}
+
+// ── INIT ──────────────────────────────────────────────────────────
+loadState();
+updateHome();
+</script>
+</body>
+</html>
